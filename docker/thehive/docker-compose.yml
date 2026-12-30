@@ -1,0 +1,37 @@
+name: soar-incident
+services:
+  thehive:
+    image: strangebee/thehive:5.8.1
+    command: --secret ${THEHIVE_SECRET} --bdb-directory /data/db --index-backend elasticsearch --es-hostnames elasticsearch --storage-directory /data/files --no-config-cortex
+    environment:
+      JAVA_OPTS: -Xms1g -Xmx1g
+    volumes: ["thehive:/data"]
+    ports: ["9000:9000"]
+    depends_on: [elasticsearch]
+    restart: unless-stopped
+
+  elasticsearch:
+    image: elasticsearch:8.19.23
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms1g -Xmx1g
+    volumes: ["elasticsearch:/usr/share/elasticsearch/data"]
+    restart: unless-stopped
+
+  cortex:
+    image: thehiveproject/cortex:4.1.0
+    privileged: true
+    environment:
+      es_uri: http://elasticsearch:9200
+      start_docker: 1
+      JAVA_OPTS: -Xms512m -Xmx512m
+    volumes: ["cortex-docker:/var/lib/docker"]
+    ports: ["9001:9001"]
+    depends_on: [elasticsearch]
+    restart: unless-stopped
+
+volumes:
+  thehive:
+  elasticsearch:
+  cortex-docker:
