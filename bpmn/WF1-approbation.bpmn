@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_WF1_approbation" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:process id="WF1_approbation" name="WF1-approbation" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Demande d’approbation">
+      <bpmn:messageEventDefinition id="Msg_Start" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Repeat" name="Repeat back to me : liens d’approbation" />
+    <bpmn:endEvent id="End" name="Liens disponibles" />
+    <bpmn:sequenceFlow id="Flow_0" name="" sourceRef="Start" targetRef="Repeat" />
+    <bpmn:sequenceFlow id="Flow_1" name="" sourceRef="Repeat" targetRef="End" />
+    <bpmn:textAnnotation id="Note_0">
+      <bpmn:text>Sous-workflow de la validation humaine</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_0" sourceRef="Repeat" targetRef="Note_0" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_WF1_approbation">
+    <bpmndi:BPMNPlane id="Plane_WF1_approbation" bpmnElement="WF1_approbation">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="150" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Repeat_di" bpmnElement="Repeat">
+        <dc:Bounds x="260" y="100" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="450" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Assoc_0_di" bpmnElement="Assoc_0">
+        <di:waypoint x="328" y="180" />
+        <di:waypoint x="306" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0_di" bpmnElement="Flow_0">
+        <di:waypoint x="186" y="140" />
+        <di:waypoint x="260" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="380" y="140" />
+        <di:waypoint x="450" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Note_0_di" bpmnElement="Note_0">
+        <dc:Bounds x="270" y="250" width="160" height="45" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

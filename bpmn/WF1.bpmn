@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_WF1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:process id="WF1" name="WF1 - Force brute SSH" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Alerte Wazuh 5763">
+      <bpmn:messageEventDefinition id="Msg_Start" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Extraction" name="extraction" />
+    <bpmn:parallelGateway id="Gw_split" name="" />
+    <bpmn:serviceTask id="Abuse" name="abuseipdb" />
+    <bpmn:serviceTask id="Otx" name="otx" />
+    <bpmn:serviceTask id="Vt" name="virustotal" />
+    <bpmn:parallelGateway id="Gw_join" name="" />
+    <bpmn:serviceTask id="Fusion" name="fusion" />
+    <bpmn:exclusiveGateway id="Gw_prio" name="Priorité ?" />
+    <bpmn:serviceTask id="Case" name="thehive_case" />
+    <bpmn:userTask id="Human" name="User Input : bloquer l’IP ?" />
+    <bpmn:exclusiveGateway id="Gw_ok" name="Approuvé ?" />
+    <bpmn:serviceTask id="Block" name="block_ip" />
+    <bpmn:endEvent id="End_block" name="IP bloquée" />
+    <bpmn:endEvent id="End_stop" name="Arrêt sans blocage" />
+    <bpmn:serviceTask id="Alert" name="thehive_alert" />
+    <bpmn:endEvent id="End_alert" name="Alerte à surveiller" />
+    <bpmn:sequenceFlow id="Flow_0" name="" sourceRef="Start" targetRef="Extraction" />
+    <bpmn:sequenceFlow id="Flow_1" name="" sourceRef="Extraction" targetRef="Gw_split" />
+    <bpmn:sequenceFlow id="Flow_2" name="" sourceRef="Gw_split" targetRef="Abuse" />
+    <bpmn:sequenceFlow id="Flow_3" name="" sourceRef="Gw_split" targetRef="Otx" />
+    <bpmn:sequenceFlow id="Flow_4" name="" sourceRef="Gw_split" targetRef="Vt" />
+    <bpmn:sequenceFlow id="Flow_5" name="" sourceRef="Abuse" targetRef="Gw_join" />
+    <bpmn:sequenceFlow id="Flow_6" name="" sourceRef="Otx" targetRef="Gw_join" />
+    <bpmn:sequenceFlow id="Flow_7" name="" sourceRef="Vt" targetRef="Gw_join" />
+    <bpmn:sequenceFlow id="Flow_8" name="" sourceRef="Gw_join" targetRef="Fusion" />
+    <bpmn:sequenceFlow id="Flow_9" name="" sourceRef="Fusion" targetRef="Gw_prio" />
+    <bpmn:sequenceFlow id="Flow_10" name="haute" sourceRef="Gw_prio" targetRef="Case" />
+    <bpmn:sequenceFlow id="Flow_11" name="moyenne" sourceRef="Gw_prio" targetRef="Alert" />
+    <bpmn:sequenceFlow id="Flow_12" name="" sourceRef="Case" targetRef="Human" />
+    <bpmn:sequenceFlow id="Flow_13" name="" sourceRef="Human" targetRef="Gw_ok" />
+    <bpmn:sequenceFlow id="Flow_14" name="Continue" sourceRef="Gw_ok" targetRef="Block" />
+    <bpmn:sequenceFlow id="Flow_15" name="Stop" sourceRef="Gw_ok" targetRef="End_stop" />
+    <bpmn:sequenceFlow id="Flow_16" name="" sourceRef="Block" targetRef="End_block" />
+    <bpmn:sequenceFlow id="Flow_17" name="" sourceRef="Alert" targetRef="End_alert" />
+    <bpmn:textAnnotation id="Note_0">
+      <bpmn:text>Pattern : fan-out</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_0" sourceRef="Gw_split" targetRef="Note_0" />
+    <bpmn:textAnnotation id="Note_1">
+      <bpmn:text>Pattern : retry (3 essais) et timeout, sur les 3 sources</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_1" sourceRef="Abuse" targetRef="Note_1" />
+    <bpmn:textAnnotation id="Note_2">
+      <bpmn:text>Pattern : fan-in</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_2" sourceRef="Gw_join" targetRef="Note_2" />
+    <bpmn:textAnnotation id="Note_3">
+      <bpmn:text>Choix exclusif</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_3" sourceRef="Gw_prio" targetRef="Note_3" />
+    <bpmn:textAnnotation id="Note_4">
+      <bpmn:text>Pattern : validation humaine</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_4" sourceRef="Human" targetRef="Note_4" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_WF1">
+    <bpmndi:BPMNPlane id="Plane_WF1" bpmnElement="WF1">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="170" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="155" y="318" width="66" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Extraction_di" bpmnElement="Extraction">
+        <dc:Bounds x="260" y="260" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_split_di" bpmnElement="Gw_split">
+        <dc:Bounds x="440" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Abuse_di" bpmnElement="Abuse">
+        <dc:Bounds x="550" y="140" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Otx_di" bpmnElement="Otx">
+        <dc:Bounds x="550" y="260" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Vt_di" bpmnElement="Vt">
+        <dc:Bounds x="550" y="380" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_join_di" bpmnElement="Gw_join">
+        <dc:Bounds x="730" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fusion_di" bpmnElement="Fusion">
+        <dc:Bounds x="830" y="260" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_prio_di" bpmnElement="Gw_prio" isMarkerVisible="true">
+        <dc:Bounds x="1010" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1013" y="325" width="45" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case_di" bpmnElement="Case">
+        <dc:Bounds x="1120" y="260" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Human_di" bpmnElement="Human">
+        <dc:Bounds x="1300" y="260" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_ok_di" bpmnElement="Gw_ok" isMarkerVisible="true">
+        <dc:Bounds x="1480" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1477" y="325" width="57" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Block_di" bpmnElement="Block">
+        <dc:Bounds x="1590" y="260" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_block_di" bpmnElement="End_block">
+        <dc:Bounds x="1770" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1762" y="318" width="53" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_stop_di" bpmnElement="End_stop">
+        <dc:Bounds x="1487" y="400" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1480" y="436" width="51" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Alert_di" bpmnElement="Alert">
+        <dc:Bounds x="1120" y="420" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_alert_di" bpmnElement="End_alert">
+        <dc:Bounds x="1300" y="442" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1276" y="478" width="85" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Assoc_3_di" bpmnElement="Assoc_3">
+        <di:waypoint x="1037" y="277" />
+        <di:waypoint x="1037" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_4_di" bpmnElement="Assoc_4">
+        <di:waypoint x="1372" y="260" />
+        <di:waypoint x="1372" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_2_di" bpmnElement="Assoc_2">
+        <di:waypoint x="756" y="276" />
+        <di:waypoint x="799" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Note_0_di" bpmnElement="Note_0">
+        <dc:Bounds x="370" y="80" width="130" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Note_1_di" bpmnElement="Note_1">
+        <dc:Bounds x="540" y="40" width="200" height="55" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0_di" bpmnElement="Flow_0">
+        <di:waypoint x="206" y="300" />
+        <di:waypoint x="260" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="380" y="300" />
+        <di:waypoint x="440" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="465" y="275" />
+        <di:waypoint x="465" y="180" />
+        <di:waypoint x="550" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="490" y="300" />
+        <di:waypoint x="550" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="465" y="325" />
+        <di:waypoint x="465" y="420" />
+        <di:waypoint x="550" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="670" y="180" />
+        <di:waypoint x="755" y="180" />
+        <di:waypoint x="755" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="670" y="300" />
+        <di:waypoint x="730" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="670" y="420" />
+        <di:waypoint x="755" y="420" />
+        <di:waypoint x="755" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="780" y="300" />
+        <di:waypoint x="830" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="950" y="300" />
+        <di:waypoint x="1010" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1060" y="300" />
+        <di:waypoint x="1120" y="300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1076" y="275" width="28" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1035" y="325" />
+        <di:waypoint x="1035" y="460" />
+        <di:waypoint x="1120" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1027" y="383" width="46" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1240" y="300" />
+        <di:waypoint x="1300" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1420" y="300" />
+        <di:waypoint x="1480" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="1530" y="300" />
+        <di:waypoint x="1590" y="300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1538" y="275" width="45" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15">
+        <di:waypoint x="1505" y="325" />
+        <di:waypoint x="1505" y="418" />
+        <di:waypoint x="1487" y="418" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1509" y="362" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16">
+        <di:waypoint x="1710" y="300" />
+        <di:waypoint x="1770" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17">
+        <di:waypoint x="1240" y="460" />
+        <di:waypoint x="1300" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_0_di" bpmnElement="Assoc_0">
+        <di:waypoint x="465" y="275" />
+        <di:waypoint x="410" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_1_di" bpmnElement="Assoc_1">
+        <di:waypoint x="610" y="140" />
+        <di:waypoint x="580" y="95" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Note_3_di" bpmnElement="Note_3">
+        <dc:Bounds x="998" y="140" width="110" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Note_4_di" bpmnElement="Note_4">
+        <dc:Bounds x="1339" y="125" width="150" height="45" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Note_2_di" bpmnElement="Note_2">
+        <dc:Bounds x="760" y="80" width="120" height="30" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
