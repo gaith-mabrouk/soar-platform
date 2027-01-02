@@ -1,0 +1,14 @@
+<ossec_config>
+  <integration>
+    <name>shuffle</name>
+    <hook_url>http://IP_PRIVEE_SHUFFLE:3001/api/v1/hooks/webhook_ID_WF1</hook_url>
+    <rule_id>5763</rule_id>
+    <alert_format>json</alert_format>
+  </integration>
+  <integration>
+    <name>shuffle</name>
+    <hook_url>http://IP_PRIVEE_SHUFFLE:3001/api/v1/hooks/webhook_ID_WF2</hook_url>
+    <rule_id>554</rule_id>
+    <alert_format>json</alert_format>
+  </integration>
+</ossec_config>
