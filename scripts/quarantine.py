@@ -1,4 +1,4 @@
-ubuntu@ip-172-31-20-89:~$ sudo cat /var/ossec/active-response/bin/quarantine.py
+
 #!/usr/bin/env python3
 import sys, json, os, shutil, time
 
@@ -22,4 +22,4 @@ elif data["action"] == "restore" and os.path.isfile(stored):
     os.chmod(stored, 0o644)
     shutil.move(stored, path)
     log("restaure " + path)
-ubuntu@ip-172-31-20-89:~$
+
